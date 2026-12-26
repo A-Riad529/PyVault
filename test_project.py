@@ -17,7 +17,10 @@ def test_checkout(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda word: "no")
     with pytest.raises(SystemExit):
         project.checkout()
-
+    monkeypatch.setattr("builtins.input", lambda word: "")
+    with pytest.raises(ValueError):
+        project.checkout()
+    
 
 def test_authenticate_user():
     ...
