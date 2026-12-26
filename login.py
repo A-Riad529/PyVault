@@ -1,4 +1,5 @@
 import csv
+from colors import * 
 class Login:
     def __init__(self):
         self.username = None
@@ -6,7 +7,7 @@ class Login:
         self.balance = 0
         self.total_balance = 0
         self.rows = []
-        self.not_an_account = "Invalid username or password"
+        self.not_an_account = f"{bold}{red}Invalid username or password{reset}"
     
     def account(self, username, password):
         self.username = username

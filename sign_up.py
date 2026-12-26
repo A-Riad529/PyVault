@@ -1,6 +1,7 @@
 import csv
 import validators as vali
 import re
+from colors import *
 class Sign_up:
     def __init__(self):
         self.name = ''
@@ -18,27 +19,27 @@ class Sign_up:
         self.name = name
         while True:
             self.users = []
-            national_id = input("Enter your national ID: ")
+            national_id = input(f"{bold}{dark_gold}Enter your national ID: {reset}")
             if self.validate_ID(national_id):
                 pass
             else:
                 continue
-            username = input("Enter your username: ")
+            username = input(f"{bold}{dark_gold}Enter your username: {reset}")
             if self.validate_username(username):
                 pass
             else:
                 continue
-            password = input("Enter your password: ")
+            password = input(f"{bold}{dark_gold}Enter your password: {reset}")
             if self.validate_password(password):
                 pass
             else:
                 continue
-            phone_number = input("Enter your phone number with the country code(+*** ***-***-****): ")
+            phone_number = input(f"{bold}{dark_gold}Enter your phone number with the country code(+*** ***-***-****): {reset}")
             if self.validate_phone(phone_number):
                 pass
             else:
                 continue
-            email_address = input("Enter your email address (optional): ")
+            email_address = input(f"{bold}{dark_gold}Enter your email address (optional): {reset}")
             if self.validate_email(email_address):
                 pass
             else:
@@ -52,7 +53,7 @@ class Sign_up:
             self.check +=1
             return True
         else:
-            print( "Invalid email address")
+            print("{red}Invalid email address{reset}")
     def validate_password(self, password):
         self.validate()
         password_pattern = r'^(?=.[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\w_]).{4,}$'
@@ -61,7 +62,7 @@ class Sign_up:
             self.check +=1
             return True
         else:
-            print( "Invalid password")
+            print(f"{red}Invalid password{reset}")
     def validate_ID(self, ID):
         self.validate()
         id_pattern = r'^[0-9]{14}$'
@@ -70,7 +71,7 @@ class Sign_up:
             self.check +=1
             return True
         else:
-            print( "Invalid ID number")
+            print(f"{red}Invalid ID number{reset}")
     def validate_phone(self, phone):
         self.validate()
         phone_pattern = r'^\+\d{1,3} \d{3}-\d{3}-\d{4}$'
@@ -79,7 +80,7 @@ class Sign_up:
             self.check +=1
             return True
         else:
-            print( "Invalid phone number or invalid format")
+            print(f"{red}Invalid phone number or invalid format{reset}")
     def validate_username(self, username):
         self.validate()
         username_pattern = r'^\w+\.*\w*$'
@@ -88,7 +89,7 @@ class Sign_up:
             self.check +=1
             return True
         else:
-            print( "Invalid username")
+            print(f"{red}Invalid username{reset}")
 
     def validate(self):
         try:

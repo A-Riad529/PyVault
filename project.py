@@ -1,47 +1,47 @@
 from customer import Customer
 import sys
 import os
-
+from colors import *
 def main():
     main_screen()
 
 def load_main_screen():
     while True:
-        question1 = input("Are you a customer of this bank? :")
+        question1 = input(f"{bold}{dark_gold}Are you a customer of this bank? :{reset}")
         os.system("clear")
         if question1.lower().strip() == "yes" or question1.lower().strip() == "y":
             user_account = authenticate_user()
             return user_account
         elif question1.lower().strip() == "no" or question1.lower().strip() == "n":
-            question2 = input("Do you want to be a customer of ours? :")
+            question2 = input(f"{bold}{dark_gold}Do you want to be a customer of ours? :{reset}")
             os.system("clear")
             if question2.lower().strip() == "yes" or question2.lower().strip() == "y":
                 new_user = get_user()
                 return new_user
             elif question2.lower().strip() == "no" or question2.lower().strip() == "n":
-                sys.exit("Thanks for coming by, don't hesitate to visit in the future!!!")
+                sys.exit(f"{bold}{dark_gold}Thanks for coming by, don't hesitate to visit in the future!!!{reset}")
         else:
             continue
     
 def authenticate_user(): 
-    customer = Customer(name= input("Please enter your name: "))
+    customer = Customer(name= input(f"{bold}{dark_gold}Please enter your name: {reset}"))
     while customer.name == '':
-        customer.name = input("Please enter your name: ")
+        customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")
     os.system("clear")
     while not customer.login():
-        print("Wrong username or password")
+        print(f"{bold}{red}Wrong username or password{reset}")
     os.system("clear")
     return customer
 
 def get_user():
-    customer = Customer(name= input("Please enter your name: "))
+    customer = Customer(name= input(f"{bold}{dark_gold}Please enter your name: {reset}"))
     while customer.name == '':
-        customer.name = input("Please enter your name: ")
+        customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")
         os.system("clear")
     customer.sign_up()
-    print("<--Sign up completed-->\n<---Please Login--->")
+    print(f"{bold}{green}<--Sign up completed-->{reset}\n{yellow}<---Please Login--->{reset}")
     while not customer.login():
-        print("Wrong username or password")
+        print(f"{bold}{red}Wrong username or password{reset}")
     return customer
 
 def main_screen():
@@ -49,12 +49,12 @@ def main_screen():
     while True:
         try:
             choice = int(input(
-                "<----------Welcome to PyVault---------->\n<----Choose the operation you want----->\n    [1] Deposit"
-                + "\n    [2] Withdraw\n    [3] Transfer\n    [4] Exit\nChoice :"
+                f"{bold}{gold}<----------Welcome to PyVault---------->{reset}\n{gold}<----Choose the operation you want----->{reset}\n    {bold}[1]{reset} {purple_basic}Deposit{reset}"
+                + f"\n    {bold}[2]{reset} {purple_basic}Withdraw{reset}\n    {bold}[3]{reset} {purple_basic}Transfer{reset}\n    {bold}[4]{reset} {purple_basic}Exit{reset}\n{yellow}Choice :{reset}"
             ))
             os.system("clear")
         except ValueError:
-            print("Please enter a valid number!!!")
+            print(f"{bold}{red}Please enter a valid number!!!{reset}")
         else:
             match choice:
                 case 1:
@@ -64,43 +64,43 @@ def main_screen():
                 case 3:
                     print(transfer(user))
                 case 4:
-                    sys.exit("<---Thanks for coming by, don't hesitate to revisit--->")
+                    sys.exit(f"{royal_purple}<---Thanks for coming by, don't hesitate to revisit--->{reset}")
                 case _:
-                    print("Please choose a valid operation!!!!")
+                    print(f"{bold}{red}Please choose a valid operation!!!!{reset}")
                     continue
         while True:
             try:
                 check = checkout()
             except ValueError:
-                print("Wrong choise, please give a vialid answer!!!")
+                print(f"{bold}{red}Wrong choise, please give a vialid answer!!!{reset}")
             else:
                 if check == 'yes':
                     break
         pass
     
 def checkout():
-    response = input("Do you want to preform another operation (yes/no)? :")
+    response = input(f"{bold}{dark_gold}Do you want to preform another operation (yes/no)? :{reset}")
     os.system("clear")
     if response.lower().strip() == 'yes' or response.lower().strip() == 'y':
         return 'yes'
     elif response.lower().strip() == 'no' or response.lower().strip() == 'n':
-        sys.exit("<---Thanks for coming by, don't hesitate to revisit--->")
+        sys.exit(f"{royal_purple}<---Thanks for coming by, don't hesitate to revisit--->{reset}")
     else:
         raise ValueError
     
 def deposit(member):
     member.deposit()
-    return f"You deposited ${member.amount_to_deposit} to your account successfully\n<-------------------------------------------------->\nYour current balance is ${member.balance}"
+    return f"{bold}{blue}You deposited{reset}{green} ${member.amount_to_deposit}{reset} {bold}{blue}to your account successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset} {green}${member.balance}{reset}"
 
 def withdraw(member):
     if member.withdraw():
-        return f"You withdrew ${member.Amount_to_withdraw} from your account successfully\n<-------------------------------------------------->\nYour current balance is ${member.balance}"
+        return f"{bold}{blue}You withdrew{reset}{green} ${member.Amount_to_withdraw}{reset} {bold}{blue}from your account successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member.balance}{reset}"
     else:
-        return "No enough money"
+        return f"{bold}{red}No enough money!!{reset}"
 
 def transfer(member):
     if member.transfer():
-        return f"You transferd ${member.transfer_amount} to {member.transfer_account} successfully\n<-------------------------------------------------->\nYour current balance is ${member.balance}"
+        return f"{bold}{blue}You transferd{reset}{green} ${member.transfer_amount}{reset}{bold}{blue} to {reset}{purple}{member.transfer_account}{reset} {bold}{blue}successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member.balance}{reset}"
     else:
         return ""
 

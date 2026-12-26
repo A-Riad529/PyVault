@@ -1,0 +1,11 @@
+red = "\033[31m"
+green = "\033[32m"
+yellow = "\033[33m"
+blue = "\033[34m"
+bold = "\033[1m"
+purple_basic = "\033[35m"
+gold = "\033[38;5;220m"       # Rich gold/amber
+dark_gold = "\033[38;5;178m"  # Muted metallic gold
+purple = "\033[38;5;129m"     # Vibrant purple
+royal_purple = "\033[38;5;93m"
+reset = "\033[0m"
