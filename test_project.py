@@ -1,2 +1,4 @@
 import project # main_screen, deposit, withdraw, transfer, login, sign_up
-from customer import Customer
+import customer
+import login
+import sign_up
