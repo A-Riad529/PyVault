@@ -63,7 +63,7 @@ def main_screen():
             choice = int(
                 input(
                     f"{bold}{gold}<----------Welcome to PyVault---------->{reset}\n{gold}<----Choose the operation you want----->{reset}\n    {bold}[1]{reset} {purple_basic}Deposit{reset}"
-                    + f"\n    {bold}[2]{reset} {purple_basic}Withdraw{reset}\n    {bold}[3]{reset} {purple_basic}Transfer{reset}\n    {bold}[4]{reset} {purple_basic}Exit{reset}\n{yellow}Choice :{reset}"
+                    + f"\n    {bold}[2]{reset} {purple_basic}Withdraw{reset}\n    {bold}[3]{reset} {purple_basic}Transfer{reset}\n    {bold}[4]{reset} {purple_basic}Show Balance{reset}\n    {bold}[5]{reset} {purple_basic}Exit{reset}\n{yellow}Choice :{reset}"
                 )
             )
             os.system("clear")
@@ -78,6 +78,8 @@ def main_screen():
                 case 3:
                     print(transfer(user))
                 case 4:
+                    print(f"{bold}{blue}Your curren balance is {reset}{green}${user.balance}{reset}")
+                case 5:
                     sys.exit(
                         f"{royal_purple}<---Thanks for coming by, don't hesitate to revisit--->{reset}"
                     )
