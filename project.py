@@ -81,9 +81,9 @@ def main_screen():
 def checkout():
     response = input("Do you want to preform another operation (yes/no)? :")
     os.system("clear")
-    if response.lower().strip() == 'yes':
+    if response.lower().strip() == 'yes' or response.lower().strip() == 'y':
         return 'yes'
-    elif response.lower().strip() == 'no':
+    elif response.lower().strip() == 'no' or response.lower().strip() == 'n':
         sys.exit("<---Thanks for coming by, don't hesitate to revisit--->")
     else:
         raise ValueError
