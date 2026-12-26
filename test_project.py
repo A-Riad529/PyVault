@@ -14,6 +14,8 @@ def test_transfer():
     ...
 
 def test_checkout(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda word: "yes")
+    assert project.checkout() == "yes"
     monkeypatch.setattr("builtins.input", lambda word: "no")
     with pytest.raises(SystemExit):
         project.checkout()
