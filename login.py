@@ -73,7 +73,7 @@ class Login:
             elif amount < 0:
                 print(f"{bold}{red}Please enter a valid positive number!!!{reset}")
             else:
-                print(f"{bold}{red}Balance insufficient!!!{reset}")
+                print(f"{bold}{red}Balance is insufficient!!!{reset}")
 
     def transfer(self, account, amount=0):
         transfer_amount = 0
