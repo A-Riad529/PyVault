@@ -20,6 +20,7 @@ class Sign_up:
     def create_account(self, name):
         self.name = name
         while True:
+            self.check = 0
             self.users = []
             national_id = input(f"{bold}{dark_gold}Enter your national ID: {reset}")
             if self.validate_ID(national_id):
