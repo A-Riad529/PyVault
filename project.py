@@ -78,7 +78,9 @@ def main_screen():
                 case 3:
                     print(transfer(user))
                 case 4:
-                    print(f"{bold}{blue}Your curren balance is {reset}{green}${user.balance}{reset}")
+                    print(
+                        f"{bold}{blue}Your curren balance is {reset}{green}${user.balance}{reset}"
+                    )
                 case 5:
                     sys.exit(
                         f"{royal_purple}<---Thanks for coming by, don't hesitate to revisit--->{reset}"
@@ -113,15 +115,17 @@ def checkout():
 
 
 def deposit(member):
-    member.deposit()
-    return f"{bold}{blue}You deposited{reset}{green} ${member.amount_to_deposit}{reset} {bold}{blue}to your account successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset} {green}${member.balance}{reset}"
+    if member.deposit():
+        return f"{bold}{blue}You deposited{reset}{green} ${member.amount_to_deposit}{reset} {bold}{blue}to your account successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset} {green}${member.balance}{reset}"
+    else:
+        return ""
 
 
 def withdraw(member):
     if member.withdraw():
         return f"{bold}{blue}You withdrew{reset}{green} ${member.Amount_to_withdraw}{reset} {bold}{blue}from your account successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member.balance}{reset}"
     else:
-        return f"{bold}{red}No enough money!!{reset}"
+        return ""
 
 
 def transfer(member):

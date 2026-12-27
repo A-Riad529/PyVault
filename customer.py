@@ -40,21 +40,30 @@ class Customer:
             return True
 
     def deposit(self):
-        self.amount_to_deposit = input(
-            f"{co.bold}{co.dark_gold}Amount to deposit: {co.reset}"
-        )
-        if self.account.deposit(self.amount_to_deposit):
-            self.account.balance_update()
+        try:
+            self.amount_to_deposit = float(
+                input(f"{co.bold}{co.dark_gold}Amount to deposit: {co.reset}")
+            )
+        except ValueError:
+            print(f"{co.bold}{co.red}Please enter a positive number!!{co.reset}")
+            return False
+        else:
+            if self.account.deposit(self.amount_to_deposit):
+                self.account.balance_update()
+                return True
 
     def withdraw(self):
-        self.Amount_to_withdraw = input(
-            f"{co.bold}{co.dark_gold}Amount to withdraw: {co.reset}"
-        )
-        if self.account.withdraw(self.Amount_to_withdraw):
-            self.account.balance_update()
-            return True
-        else:
+        try:
+            self.Amount_to_withdraw = float(
+                input(f"{co.bold}{co.dark_gold}Amount to withdraw: {co.reset}")
+            )
+        except ValueError:
+            print(f"{co.bold}{co.red}Please enter a positive number!!{co.reset}")
             return False
+        else:
+            if self.account.withdraw(self.Amount_to_withdraw):
+                self.account.balance_update()
+                return True
 
     def transfer(self):
         self.transfer_account = input(

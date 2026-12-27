@@ -61,6 +61,8 @@ class Login:
                 self.total_balance = float(self.balance) + float(amount)
                 self.balance = self.total_balance
                 return True
+            else:
+                print(f"{bold}{red}Please enter a valid positive number!!!{reset}")
 
     def withdraw(self, amount=0):
         if self.account(self.username, self.password):
@@ -68,12 +70,19 @@ class Login:
                 self.total_balance = float(self.balance) - float(amount)
                 self.balance = self.total_balance
                 return True
+            elif amount < 0:
+                print(f"{bold}{red}Please enter a valid positive number!!!{reset}")
+            else:
+                print(f"{bold}{red}Balance insufficient!!!{reset}")
 
     def transfer(self, account, amount=0):
         transfer_amount = 0
         check2 = 0
         transfer_rows = []
         field_names = []
+        if float(amount) < 0:
+            print(f"{bold}{red}Please enter a valid positive number!!!{reset}")
+            return ""
         with open("datafile.csv") as file:
             reader = csv.DictReader(file)
             field_names = reader.fieldnames
