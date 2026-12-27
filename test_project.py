@@ -1,3 +1,5 @@
+# I used an AI assistant (Claude) for hints on testing and debugging,
+# including an example of some pytest methods
 import project # main_screen, deposit, withdraw, transfer, authenticate_user, get_user
 import customer
 from colors import *
@@ -86,4 +88,3 @@ def test_checkout(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda word: "")
     with pytest.raises(ValueError):
         project.checkout()
-    
