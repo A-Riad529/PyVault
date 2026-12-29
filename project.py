@@ -1,5 +1,6 @@
 from customer import Customer
 import sys
+import csv
 import os
 from colors import *
 
@@ -35,6 +36,14 @@ def authenticate_user():
     customer = Customer(name=input(f"{bold}{dark_gold}Please enter your name: {reset}"))
     while customer.name == "":
         customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")
+    with open("datafile.csv") as file:
+        names = [""]
+        reader = csv.DictReader(file)
+        for row in reader:
+            names.append(row["name"].srtip().lower())
+        while customer.name.strip().lower() not in names:
+            print(f"{bold}{red}Name doesn't exist!!{reset}")
+            customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")
     while not customer.login():
         print(f"{bold}{red}Wrong username or password{reset}")
     os.system("clear")
