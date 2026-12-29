@@ -102,7 +102,7 @@ def main_screen():
             try:
                 check = checkout()
             except ValueError:
-                print(f"{bold}{red}Wrong choise, please give a vialid answer!!!{reset}")
+                print(f"{bold}{red}Wrong choice, please give a valid answer!!!{reset}")
             else:
                 if check == "yes":
                     break
@@ -111,7 +111,7 @@ def main_screen():
 
 def checkout():
     response = input(
-        f"{bold}{dark_gold}Do you want to preform another operation (yes/no)? :{reset}"
+        f"{bold}{dark_gold}Do you want to perform another operation (yes/no)? :{reset}"
     )
     if response.lower().strip() == "yes" or response.lower().strip() == "y":
         os.system("clear")
