@@ -35,7 +35,6 @@ def authenticate_user():
     customer = Customer(name=input(f"{bold}{dark_gold}Please enter your name: {reset}"))
     while customer.name == "":
         customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")
-    os.system("clear")
     while not customer.login():
         print(f"{bold}{red}Wrong username or password{reset}")
     os.system("clear")
@@ -66,16 +65,18 @@ def main_screen():
                     + f"\n    {bold}[2]{reset} {purple_basic}Withdraw{reset}\n    {bold}[3]{reset} {purple_basic}Transfer{reset}\n    {bold}[4]{reset} {purple_basic}Show Balance{reset}\n    {bold}[5]{reset} {purple_basic}Exit{reset}\n{yellow}Choice :{reset}"
                 )
             )
-            os.system("clear")
         except ValueError:
             print(f"{bold}{red}Please enter a valid number!!!{reset}")
         else:
             match choice:
                 case 1:
+                    os.system("clear")
                     print(deposit(user))
                 case 2:
+                    os.system("clear")
                     print(withdraw(user))
                 case 3:
+                    os.system("clear")
                     print(transfer(user))
                 case 4:
                     print(
@@ -103,8 +104,8 @@ def checkout():
     response = input(
         f"{bold}{dark_gold}Do you want to preform another operation (yes/no)? :{reset}"
     )
-    os.system("clear")
     if response.lower().strip() == "yes" or response.lower().strip() == "y":
+        os.system("clear")
         return "yes"
     elif response.lower().strip() == "no" or response.lower().strip() == "n":
         sys.exit(
