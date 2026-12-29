@@ -14,6 +14,9 @@ class Sign_up:
         self.email_address = ""
         self.balance = 0
         self.users = []
+        self.emails = []
+        self.phones = []
+        self.IDs = []
         self.flag = False
         self.check = 0
 
@@ -60,8 +63,10 @@ class Sign_up:
             self.email_address = email
             self.check += 1
             return True
+        elif email in self.emails:
+            print(f"{bold}{red}Invalid, email is already registered!!{reset}")
         else:
-            print(f"{red}Invalid email address{reset}")
+            print(f"{bold}{red}Invalid email address{reset}")
 
     def validate_password(self, password):
         self.validate()
@@ -80,8 +85,10 @@ class Sign_up:
             self.national_id = ID
             self.check += 1
             return True
+        elif ID in self.IDs:
+            print(f"{bold}{red}Invalid, ID is already registered!!{reset}")
         else:
-            print(f"{red}Invalid ID number{reset}")
+            print(f"{bold}{red}Invalid ID number{reset}")
 
     def validate_phone(self, phone):
         self.validate()
@@ -90,18 +97,22 @@ class Sign_up:
             self.phone_number = phone
             self.check += 1
             return True
+        elif phone in self.phones:
+            print(f"{bold}{red}Invalid, phone number is already registered!!{reset}")
         else:
-            print(f"{red}Invalid phone number or invalid format{reset}")
+            print(f"{bold}{red}Invalid phone number or invalid format{reset}")
 
     def validate_username(self, username):
         self.validate()
         username_pattern = r"^\w+\.*\w*$"
-        if re.search(username_pattern, username) and username not in self.users:
+        if re.search(username_pattern, username):
             self.username = username
             self.check += 1
             return True
+        elif username in self.users:
+            print(f"{bold}{red}Invalid, username is already taken!!!{reset}")
         else:
-            print(f"{red}Invalid username{reset}")
+            print(f"{bold}{red}Invalid username{reset}")
 
     def validate(self):
         try:
@@ -109,6 +120,9 @@ class Sign_up:
                 reader = csv.DictReader(file)
                 for row in reader:
                     self.users.append(row["username"])
+                    self.phones.append(row["phone number"])
+                    self.emails.append(row["email"])
+                    self.IDs.append(row["national ID"])
         except FileNotFoundError:
             with open("datafile.csv", "w") as file:
                 writer = csv.DictWriter(
