@@ -40,7 +40,7 @@ def authenticate_user():
         names = [""]
         reader = csv.DictReader(file)
         for row in reader:
-            names.append(row["name"].srtip().lower())
+            names.append(row["name"].strip().lower())
         while customer.name.strip().lower() not in names:
             print(f"{bold}{red}Name doesn't exist!!{reset}")
             customer.name = input(f"{bold}{dark_gold}Please enter your name: {reset}")

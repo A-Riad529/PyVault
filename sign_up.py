@@ -65,7 +65,7 @@ class Sign_up:
 
     def validate_password(self, password):
         self.validate()
-        password_pattern = r"^(?=.[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\w_]).{4,}$"
+        password_pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\w_]).{4,}$"
         if re.search(password_pattern, password):
             self.password = password
             self.check += 1
