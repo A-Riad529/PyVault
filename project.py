@@ -10,10 +10,18 @@ def main():
 
 
 def load_main_screen():
+    names = []
     while True:
         question1 = input(f"{bold}{dark_gold}Are you a customer of this bank? :{reset}")
         os.system("clear")
         if question1.lower().strip() == "yes" or question1.lower().strip() == "y":
+            with open("datafile.csv") as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    names.append(row["name"])
+            if len(names) == 0:
+                print(f"{bold}{red}There is no current customers!!!\nPlease sign up{reset}")
+                continue
             user_account = authenticate_user()
             return user_account
         elif question1.lower().strip() == "no" or question1.lower().strip() == "n":
