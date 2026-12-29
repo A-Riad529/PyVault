@@ -25,6 +25,9 @@ class Sign_up:
         while True:
             self.check = 0
             self.users = []
+            self.phones = []
+            self.emails = []
+            self.IDs = []
             national_id = input(f"{bold}{dark_gold}Enter your national ID: {reset}")
             if self.validate_ID(national_id):
                 pass
@@ -60,11 +63,11 @@ class Sign_up:
     def validate_email(self, email):
         self.validate()
         if vali.email(email) or email == "":
+            if email in self.emails:
+                print(f"{bold}{red}Invalid, email is already registered!!{reset}")
             self.email_address = email
             self.check += 1
             return True
-        elif email in self.emails:
-            print(f"{bold}{red}Invalid, email is already registered!!{reset}")
         else:
             print(f"{bold}{red}Invalid email address{reset}")
 
@@ -82,11 +85,11 @@ class Sign_up:
         self.validate()
         id_pattern = r"^[0-9]{14}$"
         if re.search(id_pattern, ID):
+            if ID in self.IDs:
+                print(f"{bold}{red}Invalid, ID is already registered!!{reset}")
             self.national_id = ID
             self.check += 1
             return True
-        elif ID in self.IDs:
-            print(f"{bold}{red}Invalid, ID is already registered!!{reset}")
         else:
             print(f"{bold}{red}Invalid ID number{reset}")
 
@@ -94,11 +97,11 @@ class Sign_up:
         self.validate()
         phone_pattern = r"^\+\d{1,3} \d{3}-\d{3}-\d{4}$"
         if re.search(phone_pattern, phone):
+            if phone in self.phones:
+                print(f"{bold}{red}Invalid, phone number is already registered!!{reset}")
             self.phone_number = phone
             self.check += 1
             return True
-        elif phone in self.phones:
-            print(f"{bold}{red}Invalid, phone number is already registered!!{reset}")
         else:
             print(f"{bold}{red}Invalid phone number or invalid format{reset}")
 
@@ -106,11 +109,11 @@ class Sign_up:
         self.validate()
         username_pattern = r"^\w+\.*\w*$"
         if re.search(username_pattern, username):
+            if username in self.users:
+                print(f"{bold}{red}Invalid, username is already taken!!!{reset}")
             self.username = username
             self.check += 1
             return True
-        elif username in self.users:
-            print(f"{bold}{red}Invalid, username is already taken!!!{reset}")
         else:
             print(f"{bold}{red}Invalid username{reset}")
 
@@ -121,7 +124,7 @@ class Sign_up:
                 for row in reader:
                     self.users.append(row["username"])
                     self.phones.append(row["phone number"])
-                    self.emails.append(row["email"])
+                    self.emails.append(row["email address"])
                     self.IDs.append(row["national ID"])
         except FileNotFoundError:
             with open("datafile.csv", "w") as file:
