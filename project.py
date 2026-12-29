@@ -97,7 +97,7 @@ def main_screen():
                     print(transfer(user))
                 case 4:
                     print(
-                        f"{bold}{blue}Your curren balance is {reset}{green}${user.balance}{reset}"
+                        f"{bold}{blue}Your current balance is {reset}{green}${user.balance}{reset}"
                     )
                 case 5:
                     sys.exit(
@@ -148,7 +148,7 @@ def withdraw(member):
 
 def transfer(member):
     if member.transfer():
-        return f"{bold}{blue}You transferd{reset}{green} ${member.transfer_amount}{reset}{bold}{blue} to {reset}{purple}{member.transfer_account}{reset} {bold}{blue}successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member.balance}{reset}"
+        return f"{bold}{blue}You transferred{reset}{green} ${member.transfer_amount}{reset}{bold}{blue} to {reset}{purple}{member.transfer_account}{reset} {bold}{blue}successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member.balance}{reset}"
     else:
         return ""
 

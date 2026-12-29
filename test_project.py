@@ -62,7 +62,7 @@ def test_transfer(monkeypatch, tmp_path):
     #valid transfer
     monkeypatch.setattr("builtins.input", lambda word: "test_receive123" if "Who" in word else 20)
     result = project.transfer(member1)
-    assert f"{bold}{blue}You transferd{reset}{green} ${member1.transfer_amount}{reset}{bold}{blue} to {reset}{purple}{member1.transfer_account}{reset} {bold}{blue}successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member1.balance}{reset}" in result
+    assert f"{bold}{blue}You transferred{reset}{green} ${member1.transfer_amount}{reset}{bold}{blue} to {reset}{purple}{member1.transfer_account}{reset} {bold}{blue}successfully{reset}\n<-------------------------------------------------->\n{bold}{blue}Your current balance is{reset}{green} ${member1.balance}{reset}" in result
     assert float(member1.balance) == 80.0
     member2.account.account(member2.account.username, member2.account.password)
     assert float(member2.balance) == 120.0
