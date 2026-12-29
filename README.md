@@ -49,7 +49,7 @@ To create an account, your information needs to follow these rules:
    ```bash
    python project.py
    ```
-
+> **Note:** `datafile.csv` starts empty, so choose `no` (and then `yes`) the first time you run the program to create an account before trying to log in.
 3. Run the tests:
 
    ```bash
