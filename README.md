@@ -41,7 +41,7 @@ To create an account, your information needs to follow these rules:
 1. Install the required packages:
 
    ```bash
-   pip install validators pytest
+   pip install -r requirements.txt
    ```
 
 2. Run the program:
