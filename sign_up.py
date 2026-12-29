@@ -61,7 +61,7 @@ class Sign_up:
             self.check += 1
             return True
         else:
-            print("{red}Invalid email address{reset}")
+            print(f"{red}Invalid email address{reset}")
 
     def validate_password(self, password):
         self.validate()
@@ -128,7 +128,7 @@ class Sign_up:
 
     def account_adding(self):
         new_row = [
-            self.name,
+            self.name.lower().strip(),
             self.national_id,
             self.username,
             self.password,
