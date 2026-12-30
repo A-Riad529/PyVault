@@ -65,6 +65,7 @@ class Sign_up:
         if vali.email(email) or email == "":
             if email in self.emails:
                 print(f"{bold}{red}Invalid, email is already registered!!{reset}")
+                return False
             self.email_address = email
             self.check += 1
             return True
@@ -87,6 +88,7 @@ class Sign_up:
         if re.search(id_pattern, ID):
             if ID in self.IDs:
                 print(f"{bold}{red}Invalid, ID is already registered!!{reset}")
+                return False
             self.national_id = ID
             self.check += 1
             return True
@@ -99,6 +101,7 @@ class Sign_up:
         if re.search(phone_pattern, phone):
             if phone in self.phones:
                 print(f"{bold}{red}Invalid, phone number is already registered!!{reset}")
+                return False
             self.phone_number = phone
             self.check += 1
             return True
@@ -111,6 +114,7 @@ class Sign_up:
         if re.search(username_pattern, username):
             if username in self.users:
                 print(f"{bold}{red}Invalid, username is already taken!!!{reset}")
+                return False
             self.username = username
             self.check += 1
             return True
