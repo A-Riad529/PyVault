@@ -1,5 +1,5 @@
 # PyVault
-#### Video Demo:  <URL HERE>
+#### Video Demo:  <https://youtu.be/kCc_lWpODkU>
 #### Description:
 
 PyVault is a simple bank program written in Python that runs in the terminal. It lets users create a new bank account, log in to an existing account, deposit money, withdraw money, transfer money to another user, and check their balance. All user accounts and balances are saved locally in a CSV file called `datafile.csv`.
